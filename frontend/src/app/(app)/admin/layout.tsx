@@ -9,12 +9,12 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   const router = useRouter();
   const [skipped, setSkipped] = useState(false);
   if (!apiMode || !user?.isAdmin) {
-    return <p className="rounded-2xl border border-dashed border-line p-8 text-center text-sm text-muted">The admin console is only for TrustRent admins{apiMode ? "" : " and needs the backend"}.</p>;
+    return <p className="rounded-xl border border-dashed border-line p-8 text-center text-sm text-muted">The admin console is only for TrustRent admins{apiMode ? "" : " and needs the backend"}.</p>;
   }
   const tf = user.twoFactor;
   if (tf?.enabled && !tf.verified) {
     return (
-      <section className="mx-auto flex max-w-md flex-col gap-3 rounded-2xl border border-line bg-surface p-6">
+      <section className="mx-auto flex max-w-md flex-col gap-3 rounded-xl border border-line bg-surface p-6">
         <h1 className="text-xl">Sign in again</h1>
         <p className="text-sm text-muted">This session didn&apos;t use your authenticator code. Sign in again to open the admin console.</p>
         <button type="button" onClick={() => signOut().then(() => router.replace("/login?next=/admin"))}

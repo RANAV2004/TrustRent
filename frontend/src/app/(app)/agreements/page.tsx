@@ -19,11 +19,11 @@ export default function AgreementsPage() {
         : error ? <p role="alert" className="text-sm text-claim">{error}</p>
         : !docs ? <p className="text-sm text-muted">Loading...</p>
         : !docs.length ? (
-          <p className="rounded-2xl border border-dashed border-line p-8 text-center text-sm text-muted">No agreements yet. When your owner shares one, it appears here.</p>
+          <p className="rounded-xl border border-dashed border-line p-8 text-center text-sm text-muted">No agreements yet. When your owner shares one, it appears here.</p>
         ) : (
           <ul className="flex flex-col gap-3">
             {docs.map((d) => (
-              <li key={d.id} className="flex flex-col gap-2 rounded-2xl border border-line bg-surface p-4 sm:flex-row sm:items-center sm:justify-between">
+              <li key={d.id} className="flex flex-col gap-2 rounded-xl border border-line bg-surface p-4 sm:flex-row sm:items-center sm:justify-between">
                 <div className="min-w-0">
                   <p className="font-medium">{d.title}</p>
                   <p className="text-sm text-muted">{d.listing ?? "Rental agreement"} · from {d.owner} · prepared by {d.lawyer}</p>

@@ -135,12 +135,12 @@ export default function CasePage({ params }: { params: Promise<{ id: string }> }
       </div>
       <div className="grid gap-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
         <section className="flex flex-col gap-3" aria-label="Messages">
-          <ol className="flex max-h-[60vh] flex-col gap-3 overflow-y-auto rounded-2xl border border-line bg-surface p-4">
+          <ol className="flex max-h-[60vh] flex-col gap-3 overflow-y-auto rounded-xl border border-line bg-surface p-4">
             {c.messages.map((m) => {
               const mine = m.senderId === user.id;
               return (
                 <li key={m.id} className={`flex max-w-[85%] flex-col gap-0.5 ${mine ? "self-end items-end" : "self-start"}`}>
-                  <span className={`rounded-2xl px-3 py-2 text-sm whitespace-pre-wrap ${mine ? "bg-vault text-white" : "bg-mist"}`}>{m.text}</span>
+                  <span className={`rounded-xl px-3 py-2 text-sm whitespace-pre-wrap ${mine ? "bg-vault text-white" : "bg-mist"}`}>{m.text}</span>
                   <span className="text-[11px] text-muted">{mine ? "You" : m.senderName} · {time(m.createdAt)}</span>
                 </li>
               );

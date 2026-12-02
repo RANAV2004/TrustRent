@@ -112,11 +112,8 @@ function LoginForm() {
           <button
             type="button"
             onClick={() => setGoogleOpen(true)}
-            className="flex w-full items-center justify-center gap-2 rounded-lg border border-line bg-surface px-4 py-3 text-[15px] font-medium hover:border-ink/40"
+            className="flex w-full items-center justify-center gap-2 rounded-lg border border-line bg-surface px-4 py-3.5 text-[15px] font-medium hover:border-ink/40"
           >
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-              <circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z" />
-            </svg>
             Continue with Google
           </button>
         ) : (
@@ -139,7 +136,7 @@ function LoginForm() {
       <p className="mt-8 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-center text-sm text-muted">
         <span>New to TrustRent? <SecondaryLink href="/signup">Create an account</SecondaryLink></span>
         <span aria-hidden="true">·</span>
-        <SecondaryLink href="/lawyer-login">Lawyer</SecondaryLink>
+        <span>Lawyer? <SecondaryLink href="/lawyer-login">Sign in here</SecondaryLink></span>
       </p>
     </AuthFrame>
   );

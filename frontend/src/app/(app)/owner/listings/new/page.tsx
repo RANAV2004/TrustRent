@@ -12,7 +12,7 @@ const MAX_PHOTOS = 8;
 const CITY_OPTIONS = ["Indore", "Bengaluru", "Pune", "Bhopal", "Mumbai", "Delhi", "Hyderabad", "Other"];
 function Section({ n, title, hint, children }: { n: number; title: string; hint?: string; children: ReactNode }) {
   return (
-    <section className="flex flex-col gap-4 rounded-2xl border border-line bg-surface p-5 sm:p-6">
+    <section className="flex flex-col gap-4 rounded-xl border border-line bg-surface p-5 sm:p-6">
       <div>
         <h2 className="text-lg"><span className="text-muted">{n}.</span> {title}</h2>
         {hint && <p className="text-sm text-muted">{hint}</p>}
@@ -271,7 +271,7 @@ export default function NewListing() {
       <Section n={5} title="About you" hint="A few lines so tenants know who they're renting from.">
         <textarea rows={3} value={f.about_owner} onChange={set("about_owner")} placeholder="I'm a retired teacher and live on the ground floor. I respond within a day and prefer working professionals or a small family." className={input} />
       </Section>
-      <div className="sticky bottom-0 -mx-4 flex flex-wrap items-center justify-between gap-3 border-t border-line bg-surface/95 px-4 py-3 backdrop-blur sm:mx-0 sm:rounded-2xl sm:border">
+      <div className="sticky bottom-0 -mx-4 flex flex-wrap items-center justify-between gap-3 border-t border-line bg-surface/95 px-4 py-3 backdrop-blur sm:mx-0 sm:rounded-xl sm:border">
         <p className="text-sm text-muted">
           {rent ? <>{formatINR(rent)}/month, deposit {formatINR(deposit)}</> : "Fill in the details above"}, {photos.length} photo{photos.length === 1 ? "" : "s"}
         </p>

@@ -12,7 +12,7 @@ function VisitCard({ m, mine, canRespond, onRespond }: { m: Message; mine: boole
   const v = m.visit!;
   const tone = v.status === "accepted" ? "border-vault/40 bg-vault-soft" : v.status === "declined" ? "border-claim/30 bg-claim-soft" : "border-line bg-surface";
   return (
-    <div className={`flex w-full max-w-sm flex-col gap-2 rounded-2xl border p-4 ${tone} ${mine ? "self-end" : "self-start"}`}>
+    <div className={`flex w-full max-w-sm flex-col gap-2 rounded-xl border p-4 ${tone} ${mine ? "self-end" : "self-start"}`}>
       <p className="text-sm font-semibold">
         {v.status === "accepted" ? "Visit confirmed" : v.status === "declined" ? "Visit declined" : "Visit request"}
       </p>
@@ -103,7 +103,7 @@ function Thread({ c }: { c: Conversation }) {
           }
           return (
             <div key={m.id} className={`flex max-w-[80%] flex-col gap-0.5 ${mine ? "self-end items-end" : "self-start items-start"}`}>
-              <p className={`rounded-2xl px-3.5 py-2 text-[15px] whitespace-pre-line ${mine ? "rounded-br-md bg-vault text-white" : "rounded-bl-md bg-mist"}`}>{m.text}</p>
+              <p className={`rounded-xl px-3.5 py-2 text-[15px] whitespace-pre-line ${mine ? "rounded-br-md bg-vault text-white" : "rounded-bl-md bg-mist"}`}>{m.text}</p>
               <span className="text-[11px] text-muted">{formatTime(m.createdAt)}</span>
             </div>
           );
@@ -157,13 +157,13 @@ function Inbox() {
     <div className="flex flex-col gap-4">
       <h1 className="text-3xl">Messages</h1>
       {list.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-line p-10 text-center text-sm text-muted">
+        <div className="rounded-xl border border-dashed border-line p-10 text-center text-sm text-muted">
           {user.accountType === "owner"
             ? "When someone messages you about a listing, the conversation appears here."
             : <>No conversations yet. Open a home from <Link href="/search" className="text-vault hover:underline">search</Link> and message the owner or request a visit.</>}
         </div>
       ) : (
-        <div className="grid overflow-hidden rounded-2xl border border-line bg-surface md:grid-cols-[300px_minmax(0,1fr)]">
+        <div className="grid overflow-hidden rounded-xl border border-line bg-surface md:grid-cols-[300px_minmax(0,1fr)]">
           <ul className={`${current ? "hidden md:block" : ""} divide-y divide-line border-line md:border-r`} aria-label="Conversations">
             {list.map((c) => {
               const last = lastMessage(c.id);

@@ -36,7 +36,7 @@ function DocLink({ label, path }: { label: string; path: string }) {
 }
 function OwnerRow({ r, reload }: { r: OwnerRequest; reload: () => void }) {
   return (
-    <li className="flex flex-col gap-3 rounded-2xl border border-line bg-surface p-4">
+    <li className="flex flex-col gap-3 rounded-xl border border-line bg-surface p-4">
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div>
           <p className="font-medium">{r.applicant.name} <span className="text-sm font-normal text-muted">@{r.applicant.username}</span></p>
@@ -57,7 +57,7 @@ function OwnerRow({ r, reload }: { r: OwnerRequest; reload: () => void }) {
 }
 function IdRow({ r, reload }: { r: IdRequest; reload: () => void }) {
   return (
-    <li className="flex flex-col gap-3 rounded-2xl border border-line bg-surface p-4">
+    <li className="flex flex-col gap-3 rounded-xl border border-line bg-surface p-4">
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div>
           <p className="font-medium">{r.applicant.name} <span className="text-sm font-normal text-muted">@{r.applicant.username}</span></p>

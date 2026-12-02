@@ -19,8 +19,8 @@ export function ListingPhoto({ l, className = "" }: { l: Listing; className?: st
 function NoPhoto({ l, className = "" }: { l: Listing; className?: string }) {
   return (
     <div
-      className={`grid place-items-center text-xs text-ink/60 ${className}`}
-      style={{ backgroundColor: photoTone(l), backgroundImage: "repeating-linear-gradient(135deg, rgba(255,255,255,.35) 0 2px, transparent 2px 12px)" }}
+      className={`grid place-items-center bg-[#eef0ef] text-xs text-muted ${className}`}
+      data-tone={photoTone(l)}
       role="img"
       aria-label="No photo yet"
     >
@@ -62,44 +62,40 @@ export function ListingCard({ l, premium }: { l: Listing; premium: boolean }) {
   const months = depositMonths(l);
   const trust = trustLine(l);
   const locked = !premium && earlyAccessHoursLeft(l) > 0;
+  const avail = new Date(l.available_from);
+  const availText = avail <= new Date() ? "Available now" : `Available ${avail.toLocaleDateString("en-IN", { day: "numeric", month: "short" })}`;
   return (
-    <article className="overflow-hidden rounded-2xl border border-line bg-surface transition-colors hover:border-ink/30">
-      <Link href={`/listings/${l.id}`} className="grid gap-0 sm:grid-cols-[220px_minmax(0,1fr)]">
+    <article className="group border-b border-line py-7 first:pt-2">
+      <Link href={`/listings/${l.id}`} className="grid gap-6 sm:grid-cols-[260px_minmax(0,1fr)]">
         <div className="relative">
-          <ListingPhoto l={l} className="h-44 w-full sm:h-full sm:min-h-44" />
+          <ListingPhoto l={l} className="h-48 w-full rounded-xl sm:h-44" />
           {(l.photos?.length ?? 0) > 1 && (
-            <span className="absolute right-2 bottom-2 rounded bg-black/60 px-1.5 py-0.5 text-[11px] text-white">{l.photos!.length} photos</span>
+            <span className="absolute right-2 bottom-2 rounded-md bg-black/60 px-1.5 py-0.5 text-[11px] text-white">{l.photos!.length} photos</span>
           )}
         </div>
-        <div className="flex flex-col gap-2 p-4 sm:p-5">
-          <div className="flex flex-wrap items-center gap-2">
-            <EarlyAccessTag l={l} premium={premium} />
-            <VerifiedLandlord />
-          </div>
+        <div className="flex min-w-0 flex-col gap-2">
           <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-            <h3 className="text-lg leading-snug">{l.title}</h3>
+            <h3 className="font-sans text-lg font-semibold tracking-[-0.01em] group-hover:text-vault">{l.title}</h3>
             <p className="tabular">
-              <span className="font-display text-xl font-semibold">{formatINR(l.rent)}</span>
-              <span className="text-sm text-muted">/month</span>
+              <span className="text-xl font-semibold tracking-[-0.02em]">{formatINR(l.rent)}</span>
+              <span className="text-sm text-muted"> / month</span>
             </p>
           </div>
-          <p className="text-sm text-muted">
-            {l.locality}, {l.city} {l.pincode}, {l.bhk} BHK, {l.furnishing}{l.area_sqft ? `, ${l.area_sqft} sq ft` : ""}
+          <p className="text-[15px] text-muted">
+            {l.locality}, {l.city} {l.pincode} · {l.furnishing}{l.area_sqft ? ` · ${l.area_sqft.toLocaleString("en-IN")} sq ft` : ""}
           </p>
-          <p className="text-sm">
+          <p className="text-[15px]">
             Deposit <span className="tabular font-medium">{formatINR(l.deposit)}</span>{" "}
             <span className={months > 2 ? "text-amber" : "text-muted"}>({months} month{months === 1 ? "" : "s"}{months > 2 ? ", above the 2-month cap" : ""})</span>
-            <span className="text-muted">, stay {l.min_months} to {l.max_months} months</span>
           </p>
-          <ul className="flex flex-wrap gap-1.5" aria-label="Facilities">
-            {l.amenities.slice(0, 5).map((a) => (
-              <li key={a} className="rounded-md bg-mist px-2 py-0.5 text-xs">{AMENITY_LABEL[a] ?? a}</li>
-            ))}
-            {l.amenities.length > 5 && <li className="px-1 text-xs text-muted">+{l.amenities.length - 5} more</li>}
-          </ul>
-          <div className="mt-auto flex flex-wrap items-center justify-between gap-2 pt-1 text-sm">
-            <span className={trust.tone === "good" ? "text-vault" : trust.tone === "warn" ? "text-amber" : "text-muted"}>{trust.text}</span>
-            <span className="text-muted">Available {new Date(l.available_from).toLocaleDateString("en-IN", { day: "numeric", month: "short" })}</span>
+          <p className="text-sm text-muted">{l.amenities.slice(0, 5).map((a) => AMENITY_LABEL[a] ?? a).join(" · ")}{l.amenities.length > 5 ? ` · +${l.amenities.length - 5} more` : ""}</p>
+          <div className="mt-auto flex flex-wrap items-center justify-between gap-2 pt-2 text-sm">
+            <span className="flex flex-wrap items-center gap-2">
+              <EarlyAccessTag l={l} premium={premium} />
+              <span className="font-medium text-vault">Owner verified</span>
+              {trust.tone === "good" && <span className="text-muted">· {trust.text}</span>}
+            </span>
+            <span className="text-muted">{availText}</span>
           </div>
           {locked && <p className="text-xs text-muted">Premium members can contact this owner now; it opens to everyone soon.</p>}
         </div>

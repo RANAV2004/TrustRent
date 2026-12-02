@@ -48,7 +48,7 @@ export default function AdminMessagesPage() {
                   {!msgs ? <li className="text-sm text-muted">Loading...</li> : msgs.map((m) => (
                     <li key={m.id} className={`flex max-w-[80%] flex-col gap-0.5 ${m.from === "owner" ? "self-end items-end" : "items-start"}`}>
                       <span className="text-xs text-muted">{m.senderName}, {m.from === "owner" ? "Owner" : "Looking for a home"}, {when(m.createdAt, true)}</span>
-                      <span className={`rounded-2xl px-3 py-2 text-sm ${m.from === "owner" ? "bg-vault text-white" : "bg-mist"}`}>
+                      <span className={`rounded-xl px-3 py-2 text-sm ${m.from === "owner" ? "bg-vault text-white" : "bg-mist"}`}>
                         {m.kind === "visit"
                           ? `Visit request (${m.visit?.status ?? "pending"})${m.visit?.acceptedSlot ? `: ${when(m.visit.acceptedSlot, true)}` : ""}${m.text ? `, ${m.text}` : ""}`
                           : m.text}

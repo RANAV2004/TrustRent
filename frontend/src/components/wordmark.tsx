@@ -1,7 +1,3 @@
-export function Wordmark({ className = "text-[22px]" }: { className?: string }) {
-  return (
-    <span className={`font-brand leading-none font-bold ${className}`}>
-      Trust<span style={{ color: "var(--logo-rent, #0d5b4c)" }}>Rent</span>
-    </span>
-  );
+export function Wordmark({ className = "text-[20px]" }: { className?: string }) {
+  return <span className={`font-brand leading-none font-bold tracking-[-0.04em] ${className}`}>TrustRent</span>;
 }

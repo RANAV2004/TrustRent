@@ -63,7 +63,7 @@ export function DepositCard({ d, onChange, highlight = false }: { d: Deposit; on
   }
   const settledLike = d.status === "settlement_proposed" || d.status === "settled";
   return (
-    <article id={d.id} className={`flex flex-col gap-4 rounded-2xl border bg-surface p-5 ${highlight ? "border-vault ring-2 ring-vault/20" : "border-line"}`}>
+    <article id={d.id} className={`flex flex-col gap-4 rounded-xl border bg-surface p-5 ${highlight ? "border-vault ring-2 ring-vault/20" : "border-line"}`}>
       <header className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <p className="text-xs text-muted">Deposit {d.id}</p>

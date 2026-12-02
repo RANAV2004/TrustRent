@@ -64,7 +64,7 @@ export function TwoFactorSetup({ required, onFinished }: { required: boolean; on
     }
   }
   return (
-    <section className="mx-auto flex max-w-xl flex-col gap-5 rounded-2xl border border-line bg-surface p-6">
+    <section className="mx-auto flex max-w-xl flex-col gap-5 rounded-xl border border-line bg-surface p-6">
       <div>
         <h1 className="text-2xl">Set up two-step sign-in</h1>
         <p className="mt-1 text-sm text-muted">

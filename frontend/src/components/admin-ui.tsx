@@ -8,18 +8,19 @@ export function PageHeader({ title, intro, children }: { title: string; intro?: 
   return (
     <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
       <div>
-        <h1 className="text-2xl sm:text-3xl">{title}</h1>
-        {intro && <p className="mt-1 max-w-2xl text-sm text-muted">{intro}</p>}
+        <h1 className="text-3xl sm:text-[34px]">{title}</h1>
+        {intro && <p className="mt-2 max-w-2xl text-[15px] text-muted">{intro}</p>}
       </div>
       {children}
     </div>
   );
 }
+export const STAT_GRID = "grid gap-px overflow-hidden rounded-xl border border-line bg-line";
 export function Stat({ label, value, note, tone }: { label: string; value: ReactNode; note?: string; tone?: "warn" | "good" }) {
   return (
-    <div className="flex flex-col gap-1 rounded-xl border border-line bg-surface p-4">
-      <span className="text-xs tracking-wide text-muted uppercase">{label}</span>
-      <span className={`font-display text-2xl font-semibold tabular ${tone === "warn" ? "text-amber" : tone === "good" ? "text-vault" : ""}`}>{value}</span>
+    <div className="flex flex-col gap-1.5 bg-surface p-5">
+      <span className="text-sm text-muted">{label}</span>
+      <span className={`text-[28px] leading-tight font-semibold tracking-[-0.02em] tabular ${tone === "warn" ? "text-claim" : tone === "good" ? "text-vault" : ""}`}>{value}</span>
       {note && <span className="text-xs text-muted">{note}</span>}
     </div>
   );
@@ -41,7 +42,7 @@ export function ConfirmAction({ label, confirmLabel, danger = false, reasonPlace
   const [error, setError] = useState<string | null>(null);
   const base = danger ? "border-claim/40 text-claim hover:bg-claim-soft" : "border-line hover:border-ink/40";
   if (!asking) {
-    return <button type="button" onClick={() => setAsking(true)} className={`rounded-md border px-2.5 py-1 text-xs ${base}`}>{label}</button>;
+    return <button type="button" onClick={() => setAsking(true)} className={`rounded-lg border bg-surface px-3 py-1.5 text-xs font-medium ${base}`}>{label}</button>;
   }
   return (
     <span className="flex flex-col gap-1.5">
@@ -67,6 +68,6 @@ export function Loading({ error }: { error?: string | null }) {
 export function Search({ value, onChange, placeholder }: { value: string; onChange: (v: string) => void; placeholder: string }) {
   return (
     <input type="search" value={value} onChange={(e) => onChange(e.target.value)} placeholder={placeholder} aria-label={placeholder}
-      className="w-full rounded-lg border border-line bg-surface px-3 py-2 text-sm sm:w-72" />
+      className="w-full rounded-lg border border-line bg-surface px-3.5 py-2.5 text-sm" />
   );
 }

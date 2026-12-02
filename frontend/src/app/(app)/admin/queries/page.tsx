@@ -31,9 +31,9 @@ export default function AdminQueries() {
         ))}
       </div>
       {!data ? <Loading error={error} /> : !data.tickets.length ? (
-        <p className="rounded-2xl border border-dashed border-line p-8 text-center text-sm text-muted">{q ? "No queries match your search." : "Nothing here."}</p>
+        <p className="rounded-xl border border-dashed border-line p-8 text-center text-sm text-muted">{q ? "No queries match your search." : "Nothing here."}</p>
       ) : (
-        <div className="overflow-x-auto rounded-2xl border border-line bg-surface">
+        <div className="overflow-x-auto rounded-xl border border-line bg-surface">
           <table className="w-full min-w-[760px] text-left text-sm">
             <thead className="text-xs text-muted uppercase">
               <tr><th className="px-4 py-3 font-medium">Ticket</th><th className="px-4 py-3 font-medium">Problem</th><th className="px-4 py-3 font-medium">User</th><th className="px-4 py-3 font-medium">Status</th><th className="px-4 py-3 font-medium">Updated</th></tr>

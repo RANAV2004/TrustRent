@@ -3,65 +3,76 @@ import Link from "next/link";
 import { InputHTMLAttributes, ReactNode, useState } from "react";
 import { AccountType, authMode, COUNTRIES } from "@/lib/auth";
 import { Logo } from "./app-shell";
-export function AuthFrame({ title, subtitle, children }: { title: string; subtitle?: ReactNode; children: ReactNode }) {
+const TENANT_PANEL = {
+  heading: "Rent a home without worrying about your deposit.",
+  points: [
+    "Every owner is identity-verified before you see their home.",
+    "Your deposit is paid to TrustRent, not the owner, and gets a tamper-proof receipt.",
+    "Message owners and book a time to see the home, all in one place.",
+  ],
+};
+export const LAWYER_PANEL = {
+  heading: "Prepare rental agreements for verified owners.",
+  points: [
+    "We check your Bar Council enrolment before your account opens.",
+    "Owners send you agreement requests with the property details attached.",
+    "Upload the finished agreement as a PDF. It is fingerprinted so any change is caught.",
+  ],
+};
+export function AuthFrame({ title, subtitle, children, panel = TENANT_PANEL, back }: {
+  title: string;
+  subtitle?: ReactNode;
+  children: ReactNode;
+  panel?: { heading: string; points: string[] };
+  back?: { href: string; label: string };
+}) {
   return (
-    <div className="grid min-h-dvh content-start lg:content-normal lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
-      <aside className="relative hidden flex-col justify-between overflow-hidden bg-vault-deep p-10 text-white lg:flex">
-        <div aria-hidden="true" className="absolute inset-0 bg-cover bg-center opacity-40" style={{ backgroundImage: "url(/auth-bg.jpg)" }} />
-        <div aria-hidden="true" className="absolute inset-0 bg-linear-to-t from-vault-deep via-vault-deep/80 to-vault-deep/55" />
-        <div className="relative [--logo-rent:#5cc4a6] [--vault:#2f9e82] [&_a]:text-white">
-          <Logo />
+    <div className="grid min-h-dvh bg-surface lg:grid-cols-[minmax(0,53fr)_minmax(0,47fr)]">
+      <div className="flex min-h-dvh flex-col px-6 py-6 sm:px-10 lg:px-16 lg:py-10">
+        <Logo />
+        <main className="flex flex-1 flex-col justify-center py-10">
+          <div className="mx-auto w-full max-w-[420px]">
+            {back && (
+              <Link href={back.href} className="mb-4 inline-flex items-center gap-1.5 text-sm text-muted hover:text-ink">
+                <span aria-hidden="true">&larr;</span> {back.label}
+              </Link>
+            )}
+            <h1 className="text-[34px]">{title}</h1>
+            {subtitle && <p className="mt-3 text-muted">{subtitle}</p>}
+            <div className="mt-8">{children}</div>
+            {authMode === "demo" && (
+              <p className="mt-8 rounded-lg border border-line bg-mist px-3 py-2 text-xs text-muted">
+                Demo mode: accounts are saved in this browser until the backend is connected.
+              </p>
+            )}
+          </div>
+        </main>
+        <nav className="flex gap-2 text-[13px] text-muted" aria-label="Legal">
+          <Link href="/terms" className="hover:text-ink">Terms of Use</Link>
+          <span aria-hidden="true">&middot;</span>
+          <Link href="/privacy" className="hover:text-ink">Privacy Policy</Link>
+        </nav>
+      </div>
+      <aside className="relative hidden overflow-hidden bg-night text-white lg:flex lg:flex-col lg:justify-end">
+        <div aria-hidden="true" className="absolute inset-0 bg-cover bg-center opacity-70" style={{ backgroundImage: "url(/auth-bg.jpg)" }} />
+        <div aria-hidden="true" className="absolute inset-0 bg-linear-to-t from-night via-night/70 via-45% to-night/15" />
+        <div className="relative px-14 pb-16 xl:px-20">
+          <h2 className="max-w-lg text-[40px] leading-[1.08] text-white">{panel.heading}</h2>
+          <ol className="mt-10 max-w-lg border-t border-white/12">
+            {panel.points.map((p, i) => (
+              <li key={p} className="flex gap-6 border-b border-white/12 py-5 text-[15px] text-white/80">
+                <span className="mono pt-0.5 text-xs text-[#7fc8b0]">{String(i + 1).padStart(2, "0")}</span>
+                {p}
+              </li>
+            ))}
+          </ol>
         </div>
-        <div className="relative flex max-w-md flex-col gap-6">
-          <h2 className="text-4xl leading-tight text-white">Rent a home without worrying about your deposit.</h2>
-          <ul className="flex flex-col gap-4 text-[15px] text-white/85">
-            <li className="flex gap-3"><Check />Every landlord is identity-verified before you see their home.</li>
-            <li className="flex gap-3"><Check />Your deposit sits in a vault, not in the landlord&apos;s account.</li>
-            <li className="flex gap-3"><Check />Message owners and book a time to see the home, all in one place.</li>
-          </ul>
-        </div>
-        <p className="relative text-xs text-white/60">TrustRent</p>
       </aside>
-      <section className="relative overflow-hidden rounded-b-3xl bg-vault-deep px-5 pt-6 pb-8 text-white sm:px-8 lg:hidden">
-        <div aria-hidden="true" className="absolute inset-0 bg-cover bg-center opacity-40" style={{ backgroundImage: "url(/auth-bg.jpg)" }} />
-        <div aria-hidden="true" className="absolute inset-0 bg-linear-to-t from-vault-deep via-vault-deep/80 to-vault-deep/55" />
-        <div className="relative [--logo-rent:#5cc4a6] [--vault:#2f9e82] [&_a]:text-white">
-          <Logo />
-        </div>
-        <div className="relative mt-8 flex max-w-md flex-col gap-4">
-          <h2 className="text-[26px] leading-tight text-white">Rent a home without worrying about your deposit.</h2>
-          <ul className="flex flex-col gap-2.5 text-sm text-white/85">
-            <li className="flex gap-2.5"><Check />Every landlord is identity-verified before you see their home.</li>
-            <li className="flex gap-2.5"><Check />Your deposit sits in a vault, not in the landlord&apos;s account.</li>
-            <li className="flex gap-2.5"><Check />Message owners and book a time to see the home, all in one place.</li>
-          </ul>
-        </div>
-      </section>
-      <main className="flex flex-col items-center px-5 pt-8 pb-10 sm:px-8 lg:justify-center lg:py-10">
-        <div className="w-full max-w-md">
-          <h1 className="text-3xl">{title}</h1>
-          {subtitle && <p className="mt-2 text-muted">{subtitle}</p>}
-          <div className="mt-8">{children}</div>
-          {authMode === "demo" && (
-            <p className="mt-8 rounded-lg border border-line bg-surface px-3 py-2 text-xs text-muted">
-              Demo mode: accounts are saved in this browser until the backend is connected.
-            </p>
-          )}
-        </div>
-      </main>
     </div>
   );
 }
-function Check() {
-  return (
-    <svg className="mt-1 shrink-0" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
-      <circle cx="8" cy="8" r="8" fill="rgba(255,255,255,.18)" />
-      <path d="M4.5 8.3 7 10.6l4.6-5" fill="none" stroke="white" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
 const inputBase =
-  "w-full rounded-lg border bg-surface px-3 py-2.5 text-[15px] text-ink placeholder:text-muted/70 focus:outline-none focus:ring-2 focus:ring-vault/20";
+  "w-full rounded-lg border bg-surface px-3.5 py-3 text-[15px] text-ink placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-vault/15";
 export function TextField({
   label,
   error,
@@ -184,7 +195,7 @@ export function SubmitButton({ busy, children }: { busy?: boolean; children: Rea
     <button
       type="submit"
       disabled={busy}
-      className="w-full rounded-lg bg-vault px-4 py-3 text-[15px] font-medium text-white hover:bg-vault-deep disabled:cursor-wait disabled:bg-vault/60"
+      className="w-full rounded-lg bg-vault px-4 py-3.5 text-[15px] font-medium text-white hover:bg-vault-deep disabled:cursor-wait disabled:bg-vault/60"
     >
       {children}
     </button>
@@ -192,7 +203,7 @@ export function SubmitButton({ busy, children }: { busy?: boolean; children: Rea
 }
 export function SecondaryLink({ href, children }: { href: string; children: ReactNode }) {
   return (
-    <Link href={href} className="font-medium text-vault underline-offset-2 hover:underline">
+    <Link href={href} className="text-vault underline-offset-2 hover:underline">
       {children}
     </Link>
   );
@@ -212,8 +223,8 @@ export function AccountTypeToggle({ value, onChange, legend = "I am...", hint }:
   hint?: string;
 }) {
   const options: { v: AccountType; title: string; text: string }[] = [
-    { v: "seeker", title: "I'm looking for a home", text: "Search verified listings and book visits" },
-    { v: "owner", title: "I'm renting out my home", text: "Get verified and list your property" },
+    { v: "seeker", title: "Find a home", text: "Search and rent" },
+    { v: "owner", title: "Rent out my home", text: "List a property" },
   ];
   return (
     <fieldset className="mb-6">
@@ -223,8 +234,8 @@ export function AccountTypeToggle({ value, onChange, legend = "I am...", hint }:
         {options.map((o) => (
           <label
             key={o.v}
-            className={`flex cursor-pointer flex-col gap-0.5 rounded-xl border p-3 text-sm transition-colors ${
-              value === o.v ? "border-vault bg-vault-soft" : "border-line bg-surface hover:border-ink/30"
+            className={`flex cursor-pointer items-center gap-3 rounded-xl border p-3.5 text-sm transition-colors ${
+              value === o.v ? "border-vault ring-1 ring-vault" : "border-line bg-surface hover:border-ink/30"
             }`}
           >
             <input
@@ -237,8 +248,13 @@ export function AccountTypeToggle({ value, onChange, legend = "I am...", hint }:
               }}
               className="sr-only"
             />
-            <span className={`font-medium ${value === o.v ? "text-vault" : "text-ink"}`}>{o.title}</span>
-            <span className="text-xs text-muted">{o.text}</span>
+            <span aria-hidden="true" className={`grid h-4 w-4 shrink-0 place-items-center rounded-full border ${value === o.v ? "border-vault" : "border-ink/30"}`}>
+              {value === o.v && <span className="h-2 w-2 rounded-full bg-vault" />}
+            </span>
+            <span className="flex flex-col">
+              <span className="font-medium text-ink">{o.title}</span>
+              <span className="text-xs text-muted">{o.text}</span>
+            </span>
           </label>
         ))}
       </div>

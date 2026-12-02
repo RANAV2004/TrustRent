@@ -26,13 +26,13 @@ function Deposits() {
         <Link href="/deposits/lookup" className="rounded-lg border border-line px-4 py-2 text-sm hover:border-ink/40">Look up a deposit</Link>
       </div>
       {!apiMode ? (
-        <p className="rounded-2xl border border-dashed border-line p-8 text-center text-sm text-muted">Deposits need the TrustRent backend. Set NEXT_PUBLIC_API_URL and start the backend.</p>
+        <p className="rounded-xl border border-dashed border-line p-8 text-center text-sm text-muted">Deposits need the TrustRent backend. Set NEXT_PUBLIC_API_URL and start the backend.</p>
       ) : error ? (
         <p role="alert" className="text-sm text-claim">{error}</p>
       ) : !list ? (
         <p className="text-sm text-muted" role="status">Loading...</p>
       ) : list.length === 0 ? (
-        <p className="rounded-2xl border border-dashed border-line p-8 text-center text-sm text-muted">
+        <p className="rounded-xl border border-dashed border-line p-8 text-center text-sm text-muted">
           No deposits yet. After the owner confirms your visit, the home&apos;s page shows <strong>Pay deposit</strong>.
         </p>
       ) : (

@@ -132,13 +132,13 @@ export default function OwnerLawyers() {
         </div>
         {error && <p role="alert" className="text-sm text-claim">{error}</p>}
         {!lawyers ? !error && <p className="text-sm text-muted">Loading...</p> : !shown.length ? (
-          <p className="rounded-2xl border border-dashed border-line p-8 text-center text-sm text-muted">
+          <p className="rounded-xl border border-dashed border-line p-8 text-center text-sm text-muted">
             {lawyers.length ? "No lawyers match your search." : "No lawyers are listed yet. Check back soon."}
           </p>
         ) : (
           <ul className="grid gap-4 lg:grid-cols-2">
             {shown.map((l) => (
-              <li key={l.id} className="flex flex-col gap-3 rounded-2xl border border-line bg-surface p-5">
+              <li key={l.id} className="flex flex-col gap-3 rounded-xl border border-line bg-surface p-5">
                 <div className="flex gap-4">
                   <Avatar l={l} />
                   <div className="min-w-0">

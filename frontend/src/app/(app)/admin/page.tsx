@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { Loading, PageHeader, Stat } from "@/components/admin-ui";
+import { Loading, PageHeader, Stat, STAT_GRID } from "@/components/admin-ui";
 import { RecoveryCodes } from "@/components/two-factor-setup";
 import { AdminOverview, getOverview, newRecoveryCodes } from "@/lib/admin";
 import { useAuth } from "@/lib/auth-context";
@@ -10,10 +10,10 @@ function Group({ title, href, children }: { title: string; href: string; childre
   return (
     <section className="flex flex-col gap-3">
       <div className="flex items-center justify-between">
-        <h2 className="text-lg">{title}</h2>
+        <h2 className="font-sans text-[13px] font-medium tracking-[0.08em] text-muted uppercase">{title}</h2>
         <Link href={href} className="text-sm text-vault hover:underline">Open</Link>
       </div>
-      <div className="grid grid-cols-2 gap-3 md:grid-cols-4">{children}</div>
+      <div className={`${STAT_GRID} grid-cols-2 md:grid-cols-4`}>{children}</div>
     </section>
   );
 }
@@ -23,12 +23,12 @@ function SignInSecurity() {
   const [error, setError] = useState<string | null>(null);
   if (!user?.twoFactor?.enabled) return null;
   return (
-    <section className="flex flex-col gap-3 rounded-xl border border-line bg-surface p-4 text-sm">
+    <section className="flex flex-col gap-3 rounded-xl bg-vault-soft px-5 py-4 text-[15px] text-vault">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <span><strong>Two-step sign-in is on</strong> for {user.email}.</span>
+        <span>Two-step sign-in is on for this admin account.</span>
         {!codes && (
           <button type="button" onClick={() => newRecoveryCodes().then((r) => setCodes(r.recoveryCodes), (e) => setError(e.message))}
-            className="rounded-lg border border-line px-3 py-1.5 hover:border-ink/40">Get new recovery codes</button>
+            className="text-vault underline-offset-2 hover:underline">Get new recovery codes</button>
         )}
       </div>
       {codes && <RecoveryCodes codes={codes} onDone={() => setCodes(null)} doneLabel="Done (old codes no longer work)" />}
@@ -42,7 +42,7 @@ export default function AdminOverviewPage() {
   useEffect(() => { getOverview().then(setO, (e) => setError(e.message)); }, []);
   return (
     <div className="flex flex-col gap-8">
-      <PageHeader title="Overview" intro="Everything in the TrustRent database at a glance." />
+      <PageHeader title="Overview" />
       {!o ? <Loading error={error} /> : (
         <>
           {o.pendingVerifications > 0 && (
@@ -79,7 +79,7 @@ export default function AdminOverviewPage() {
             <Stat label="Disputed" value={o.deposits.disputed} tone={o.deposits.disputed ? "warn" : undefined} />
             <Stat label="Refunded" value={formatINR(o.deposits.refunded)} />
           </Group>
-          <Group title="Messages & Premium" href="/admin/premium">
+          <Group title="Messages and Premium" href="/admin/premium">
             <Stat label="Conversations" value={o.conversations} />
             <Stat label="Messages" value={o.messages} />
             <Stat label="Premium members" value={o.users.premium} />

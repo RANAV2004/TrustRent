@@ -34,7 +34,7 @@ function ChangePassword({ firstTime }: { firstTime: boolean }) {
     }
   }
   return (
-    <form onSubmit={submit} className="flex max-w-md flex-col gap-4 rounded-2xl border border-line bg-surface p-5" noValidate>
+    <form onSubmit={submit} className="flex max-w-md flex-col gap-4 rounded-xl border border-line bg-surface p-5" noValidate>
       <div>
         <h2 className="text-lg">{firstTime ? "Choose your own password" : "Change password"}</h2>
         {firstTime && <p className="mt-1 text-sm text-muted">You signed in with the temporary password we sent you. Choose a new one to open your portal.</p>}
@@ -88,7 +88,7 @@ export default function LawyerPortal() {
       {showPassword && <ChangePassword firstTime={false} />}
       {error && <p role="alert" className="text-sm text-claim">{error}</p>}
       {!cases ? <p className="text-sm text-muted">Loading...</p> : !cases.length ? (
-        <div className="rounded-2xl border border-dashed border-line p-8 text-center text-sm text-muted">
+        <div className="rounded-xl border border-dashed border-line p-8 text-center text-sm text-muted">
           No requests yet. Owners on TrustRent can find you in the lawyer directory and message you here.
         </div>
       ) : (
@@ -97,7 +97,7 @@ export default function LawyerPortal() {
           <ul className="flex flex-col gap-3">
             {cases.map((c) => (
               <li key={c.id}>
-                <Link href={`/legal/${c.id}`} className="flex flex-col gap-1 rounded-2xl border border-line bg-surface p-4 hover:border-ink/30 sm:flex-row sm:items-center sm:justify-between">
+                <Link href={`/legal/${c.id}`} className="flex flex-col gap-1 rounded-xl border border-line bg-surface p-4 hover:border-ink/30 sm:flex-row sm:items-center sm:justify-between">
                   <span className="min-w-0">
                     <span className="flex items-center gap-2 font-medium">
                       {c.owner.name}

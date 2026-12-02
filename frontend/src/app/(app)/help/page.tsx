@@ -25,7 +25,7 @@ function FindTicket() {
     }
   }
   return (
-    <form onSubmit={find} className="flex flex-col gap-2 rounded-2xl border border-line bg-surface p-5">
+    <form onSubmit={find} className="flex flex-col gap-2 rounded-xl border border-line bg-surface p-5">
       <label htmlFor="find" className="font-medium">Find a ticket</label>
       <div className="flex flex-col gap-2 sm:flex-row">
         <input id="find" value={no} onChange={(e) => setNo(e.target.value)} placeholder="TKT-261126-4F7K" autoComplete="off"
@@ -77,7 +77,7 @@ function RaiseQuery({ onRaised }: { onRaised: (ticketNo: string) => void }) {
   }
   const field = "w-full rounded-lg border bg-surface px-3 py-2.5 text-[15px]";
   return (
-    <form onSubmit={submit} className="flex flex-col gap-4 rounded-2xl border border-line bg-surface p-5" noValidate>
+    <form onSubmit={submit} className="flex flex-col gap-4 rounded-xl border border-line bg-surface p-5" noValidate>
       <h2 className="text-lg">Raise a query</h2>
       <div className="flex flex-col gap-1.5">
         <label htmlFor="category" className="text-sm font-medium">What is it about?</label>
@@ -123,7 +123,7 @@ export default function HelpPage() {
         <p className="mt-1 max-w-2xl text-sm text-muted">Tell us what went wrong and we&apos;ll get back to you, usually within one working day. Every query gets a ticket number you can use to follow it.</p>
       </div>
       {raised && (
-        <div role="status" className="flex flex-col gap-2 rounded-2xl border border-vault/30 bg-vault-soft p-5">
+        <div role="status" className="flex flex-col gap-2 rounded-xl border border-vault/30 bg-vault-soft p-5">
           <p className="text-vault">Your query was sent. Your ticket number is</p>
           <p className="font-mono text-2xl font-semibold tracking-wide text-vault">{raised}</p>
           <p className="text-sm text-muted">We&apos;ve emailed it to you too. Use it to check progress below or on the ticket page.</p>
@@ -142,7 +142,7 @@ export default function HelpPage() {
           <section className="flex flex-col gap-3">
             <h2 className="text-lg">My queries</h2>
             {!tickets ? <p className="text-sm text-muted">Loading...</p> : !tickets.length ? (
-              <p className="rounded-2xl border border-dashed border-line p-6 text-center text-sm text-muted">You haven&apos;t raised any queries.</p>
+              <p className="rounded-xl border border-dashed border-line p-6 text-center text-sm text-muted">You haven&apos;t raised any queries.</p>
             ) : (
               <ul className="flex flex-col gap-2">
                 {tickets.map((t) => (

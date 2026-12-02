@@ -1,20 +1,17 @@
 @import "tailwindcss";
-@import "@fontsource-variable/bricolage-grotesque";
-@import "@fontsource/caladea/700.css";
-@import "@fontsource/ibm-plex-sans/400.css";
-@import "@fontsource/ibm-plex-sans/500.css";
-@import "@fontsource/ibm-plex-sans/600.css";
+@import "@fontsource-variable/inter";
 
 :root {
   color-scheme: light;
-  --mist: #eef2ef;
+  --mist: #f7f7f6;
   --surface: #ffffff;
-  --ink: #18221f;
-  --muted: #56655f;
-  --line: #d3dcd7;
-  --vault: #0d5b4c;
-  --vault-deep: #08392f;
-  --vault-soft: #dbeae4;
+  --ink: #141a18;
+  --muted: #5d6763;
+  --line: #e4e6e5;
+  --vault: #0e5e4e;
+  --vault-deep: #0a4a3d;
+  --vault-soft: #e7f0ec;
+  --night: #111a17;
   --amber: #9a6512;
   --amber-soft: #f5e8cf;
   --claim: #a03a2b;
@@ -33,9 +30,10 @@
   --color-amber-soft: var(--amber-soft);
   --color-claim: var(--claim);
   --color-claim-soft: var(--claim-soft);
-  --font-sans: "IBM Plex Sans", system-ui, sans-serif;
-  --font-display: "Bricolage Grotesque Variable", "IBM Plex Sans", sans-serif;
-  --font-brand: "Caladea", Cambria, Georgia, serif;
+  --color-night: var(--night);
+  --font-sans: "Inter Variable", system-ui, sans-serif;
+  --font-display: "Inter Variable", system-ui, sans-serif;
+  --font-brand: "Inter Variable", system-ui, sans-serif;
 }
 html {
   background: var(--mist);
@@ -46,6 +44,7 @@ body {
   font-family: var(--font-sans);
   font-size: 15px;
   line-height: 1.55;
+  font-feature-settings: "cv11", "ss01";
   -webkit-font-smoothing: antialiased;
 }
 h1,
@@ -53,7 +52,7 @@ h2,
 h3 {
   font-family: var(--font-display);
   font-weight: 650;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.035em;
   line-height: 1.15;
 }
 :focus-visible {
@@ -82,4 +81,8 @@ h3 {
   .settle {
     animation: none;
   }
+}
+
+.mono {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 }

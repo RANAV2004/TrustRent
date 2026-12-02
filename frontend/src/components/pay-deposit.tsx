@@ -33,7 +33,7 @@ export function PayDepositCard({ l }: { l: Listing }) {
   }
   if (order) return <DemoCheckout order={order} onPaid={done} onCancel={() => setOrder(null)} />;
   return (
-    <section className="flex flex-col gap-2 rounded-2xl border border-vault/30 bg-vault-soft p-5">
+    <section className="flex flex-col gap-2 rounded-xl border border-vault/30 bg-vault-soft p-5">
       <h2 className="text-base">Ready to rent this home?</h2>
       <p className="text-sm">Pay the {formatINR(l.deposit)} security deposit to TrustRent. You get a receipt recorded on the blockchain, and at move-out the refund is settled against that receipt.</p>
       {!user.idVerified ? (

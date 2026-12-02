@@ -35,7 +35,7 @@ export default function AdminPremiumPage() {
               </ul>
             </section>
           </div>
-          <div className="grid grid-cols-2 gap-3 md:grid-cols-3">
+          <div className="grid gap-px overflow-hidden rounded-xl border border-line bg-line grid-cols-2 md:grid-cols-3">
             <Stat label="Active members" value={active.length} tone="good" />
             <Stat label="Expired or revoked" value={data.members.length - active.length} />
             <Stat label="Premium revenue" value={formatINR(revenue)} note={`${data.payments.length} payment${data.payments.length === 1 ? "" : "s"}`} />

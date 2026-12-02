@@ -1,7 +1,6 @@
 "use client";
 import Link from "next/link";
 import { useState } from "react";
-import { ListingPhoto } from "@/components/listing-ui";
 import { useAuth } from "@/lib/auth-context";
 import { formatINR } from "@/lib/format";
 import { earlyAccessHoursLeft } from "@/lib/listings";
@@ -36,7 +35,7 @@ function VerificationCard({ status, note }: { status: string; note?: string }) {
   };
   const c = copy[status];
   return (
-    <section className={`flex flex-col gap-2 rounded-2xl border p-5 sm:flex-row sm:items-center sm:justify-between ${c.tone}`}>
+    <section className={`flex flex-col gap-2 rounded-xl border p-5 sm:flex-row sm:items-center sm:justify-between ${c.tone}`}>
       <div>
         <h2 className="text-lg">{c.title}</h2>
         <p className="max-w-2xl text-sm text-muted">{c.body}</p>
@@ -77,10 +76,7 @@ export default function OwnerDashboard() {
   return (
     <div className="flex flex-col gap-8">
       <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <p className="text-sm text-muted">Owner dashboard</p>
-          <h1 className="text-3xl sm:text-4xl">Hello, {user.firstName}</h1>
-        </div>
+        <h1 className="text-3xl sm:text-[34px]">Owner dashboard</h1>
         {approved && (
           <Link href="/owner/listings/new" className="rounded-lg bg-vault px-4 py-2.5 text-sm font-medium text-white hover:bg-vault-deep">
             Add a listing
@@ -88,11 +84,11 @@ export default function OwnerDashboard() {
         )}
       </div>
       <VerificationCard status={status} note={app?.reviewNote} />
-      <section className="grid grid-cols-2 gap-3 md:grid-cols-4" aria-label="Summary">
+      <section className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-line bg-line md:grid-cols-4" aria-label="Summary">
         {stats.map((s) => (
-          <div key={s.label} className="rounded-2xl border border-line bg-surface p-4">
+          <div key={s.label} className="bg-surface p-5">
             <p className="text-sm text-muted">{s.label}</p>
-            <p className="font-display text-3xl font-semibold tabular">{s.value}</p>
+            <p className={`mt-1.5 text-[28px] leading-tight font-semibold tabular ${s.label === "Unread" && s.value ? "text-vault" : s.label === "Visit requests" && s.value ? "text-amber" : ""}`}>{s.value}</p>
           </div>
         ))}
       </section>
@@ -102,10 +98,10 @@ export default function OwnerDashboard() {
         </Link>
       )}
       <section className="flex flex-col gap-3">
-        <h2 className="text-xl">My listings</h2>
+        <h2 className="font-sans text-lg font-semibold tracking-[-0.01em]">My listings</h2>
         {actionError && <p role="alert" className="text-sm text-claim">{actionError}</p>}
         {listings.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-line p-8 text-center text-sm text-muted">
+          <div className="rounded-xl border border-dashed border-line p-8 text-center text-sm text-muted">
             {approved ? (
               <>No listings yet. <Link href="/owner/listings/new" className="text-vault hover:underline">Add your first home</Link>.</>
             ) : (
@@ -113,42 +109,48 @@ export default function OwnerDashboard() {
             )}
           </div>
         ) : (
-          <ul className="flex flex-col gap-3">
-            {listings.map((l) => {
-              const early = earlyAccessHoursLeft(l);
-              return (
-                <li key={l.id} className="grid overflow-hidden rounded-2xl border border-line bg-surface sm:grid-cols-[160px_minmax(0,1fr)]">
-                  <ListingPhoto l={l} className="h-32 w-full sm:h-full" />
-                  <div className="flex flex-col gap-2 p-4">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span className={`rounded-full px-2 py-0.5 text-xs font-medium ${l.status === "blocked" ? "bg-claim-soft text-claim" : l.status === "paused" ? "bg-mist text-muted" : "bg-vault-soft text-vault"}`}>
-                        {l.status === "blocked" ? "Unlisted by TrustRent" : l.status === "paused" ? "Paused" : "Live"}
-                      </span>
-                      {early > 0 && l.status === "live" && <span className="text-xs text-muted">Premium-only for {early}h more</span>}
-                      <span className="text-xs text-muted">Ref {l.id}</span>
-                    </div>
-                    <Link href={`/listings/${l.id}`} className="text-lg font-medium hover:underline">{l.title}</Link>
-                    <p className="text-sm text-muted">
-                      {l.locality}, {l.city}, {formatINR(l.rent)}/month, {l.photos?.length ?? 0} photo{l.photos?.length === 1 ? "" : "s"}
-                    </p>
-                    {l.status === "blocked" && (
-                      <p className="rounded-lg bg-claim-soft px-3 py-2 text-sm text-claim">Reason: {l.admin_note}. Contact TrustRent support to get it relisted.</p>
-                    )}
-                    <div className="mt-1 flex flex-wrap gap-2 text-sm">
-                      {l.status !== "blocked" && <button type="button" onClick={() => act(() => setListingStatus(l.id, l.status === "paused" ? "live" : "paused"))}
-                        className="rounded-md border border-line px-3 py-1 hover:border-ink/40">
-                        {l.status === "paused" ? "Make live" : "Pause"}
-                      </button>}
-                      <button type="button" onClick={() => act(() => deleteOwnerListing(l.id))}
-                        className="rounded-md px-3 py-1 text-claim hover:bg-claim-soft">
-                        Delete
-                      </button>
-                    </div>
-                  </div>
-                </li>
-              );
-            })}
-          </ul>
+          <div className="overflow-x-auto rounded-xl border border-line bg-surface">
+            <table className="w-full min-w-[640px] text-sm">
+              <thead>
+                <tr className="border-b border-line text-left text-xs text-muted">
+                  <th className="px-5 py-3 font-medium">Home</th>
+                  <th className="px-5 py-3 font-medium">Rent</th>
+                  <th className="px-5 py-3 font-medium">Photos</th>
+                  <th className="px-5 py-3 font-medium">Status</th>
+                  <th className="px-5 py-3"><span className="sr-only">Actions</span></th>
+                </tr>
+              </thead>
+              <tbody>
+                {listings.map((l) => {
+                  const early = earlyAccessHoursLeft(l);
+                  return (
+                    <tr key={l.id} className="border-b border-line align-top last:border-0">
+                      <td className="px-5 py-4">
+                        <Link href={`/listings/${l.id}`} className="font-medium hover:underline">{l.title}</Link>
+                        <p className="text-xs text-muted">{l.locality}, {l.city} · Ref {l.id}</p>
+                        {early > 0 && l.status === "live" && <p className="text-xs text-muted">Premium-only for {early}h more</p>}
+                        {l.status === "blocked" && <p className="mt-1 text-xs text-claim">Reason: {l.admin_note}. Contact TrustRent support to get it relisted.</p>}
+                      </td>
+                      <td className="tabular px-5 py-4">{formatINR(l.rent)}</td>
+                      <td className="px-5 py-4 text-muted">{l.photos?.length ?? 0}</td>
+                      <td className="px-5 py-4">
+                        <span className={`rounded-full px-2 py-0.5 text-xs font-medium ${l.status === "blocked" ? "bg-claim-soft text-claim" : l.status === "paused" ? "bg-mist text-muted" : "bg-vault-soft text-vault"}`}>
+                          {l.status === "blocked" ? "Unlisted by TrustRent" : l.status === "paused" ? "Paused" : "Live"}
+                        </span>
+                      </td>
+                      <td className="px-5 py-4">
+                        <div className="flex justify-end gap-3">
+                          {l.status !== "blocked" && <button type="button" onClick={() => act(() => setListingStatus(l.id, l.status === "paused" ? "live" : "paused"))}
+                            className="text-vault hover:underline">{l.status === "paused" ? "Resume" : "Pause"}</button>}
+                          <button type="button" onClick={() => act(() => deleteOwnerListing(l.id))} className="text-claim hover:underline">Delete</button>
+                        </div>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
         )}
       </section>
     </div>

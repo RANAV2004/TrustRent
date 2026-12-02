@@ -35,15 +35,12 @@ function SearchBox({ initial }: { initial: string }) {
     <form onSubmit={submit} role="search" className="flex flex-col gap-2 sm:flex-row">
       <label htmlFor="q" className="sr-only">City, area or pin code</label>
       <div className="relative flex-1">
-        <svg className="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-muted" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-          <circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" />
-        </svg>
         <input
           id="q"
           value={q}
           onChange={(e) => setQ(e.target.value)}
           placeholder="City, area or pin code, e.g. Indore, Vijay Nagar or 452010"
-          className="w-full rounded-xl border border-line bg-surface py-3.5 pr-4 pl-10 text-[15px] focus:border-vault focus:ring-2 focus:ring-vault/20 focus:outline-none"
+          className="w-full rounded-xl border border-line bg-surface px-4 py-3.5 text-[15px] focus:border-vault focus:ring-2 focus:ring-vault/15 focus:outline-none"
         />
       </div>
       <button type="submit" className="rounded-xl bg-vault px-6 py-3.5 text-[15px] font-medium text-white hover:bg-vault-deep">
@@ -54,8 +51,8 @@ function SearchBox({ initial }: { initial: string }) {
 }
 function Check({ label, checked, onChange }: { label: string; checked: boolean; onChange: (v: boolean) => void }) {
   return (
-    <label className="flex cursor-pointer items-center gap-2 py-1 text-sm">
-      <input type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)} className="h-4 w-4 accent-vault" />
+    <label className="flex cursor-pointer items-center gap-3 py-1.5 text-[15px]">
+      <input type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)} className="h-[18px] w-[18px] accent-vault" />
       {label}
     </label>
   );
@@ -66,25 +63,25 @@ function toggle<T>(list: T[], v: T, on: boolean) {
 function FilterPanel({ f, set }: { f: Filters; set: (f: Filters) => void }) {
   const num = (v: string) => (v === "" ? null : Math.max(0, Number(v)));
   return (
-    <div className="flex flex-col gap-5 text-sm">
+    <div className="flex flex-col gap-7 text-[15px]">
       <fieldset>
-        <legend className="mb-2 font-semibold">Monthly rent (₹)</legend>
+        <legend className="mb-2 font-medium">Monthly rent (₹)</legend>
         <div className="flex items-center gap-2">
           <label className="sr-only" htmlFor="bmin">Minimum rent</label>
-          <input id="bmin" type="number" inputMode="numeric" placeholder="Min" value={f.budgetMin ?? ""} onChange={(e) => set({ ...f, budgetMin: num(e.target.value) })} className="w-full rounded-lg border border-line px-2.5 py-2" />
+          <input id="bmin" type="number" inputMode="numeric" placeholder="Min" value={f.budgetMin ?? ""} onChange={(e) => set({ ...f, budgetMin: num(e.target.value) })} className="w-full rounded-lg border border-line bg-surface px-3 py-2.5" />
           <span className="text-muted">to</span>
           <label className="sr-only" htmlFor="bmax">Maximum rent</label>
-          <input id="bmax" type="number" inputMode="numeric" placeholder="Max" value={f.budgetMax ?? ""} onChange={(e) => set({ ...f, budgetMax: num(e.target.value) })} className="w-full rounded-lg border border-line px-2.5 py-2" />
+          <input id="bmax" type="number" inputMode="numeric" placeholder="Max" value={f.budgetMax ?? ""} onChange={(e) => set({ ...f, budgetMax: num(e.target.value) })} className="w-full rounded-lg border border-line bg-surface px-3 py-2.5" />
         </div>
       </fieldset>
       <fieldset>
-        <legend className="mb-1 font-semibold">Bedrooms</legend>
-        <div className="flex gap-2">
+        <legend className="mb-2 font-medium">Bedrooms</legend>
+        <div className="mt-1 flex overflow-hidden rounded-lg border border-line">
           {[1, 2, 3].map((b) => {
             const on = f.bhk.includes(b);
             return (
               <button key={b} type="button" aria-pressed={on} onClick={() => set({ ...f, bhk: toggle(f.bhk, b, !on) })}
-                className={`flex-1 rounded-lg border px-2 py-2 ${on ? "border-vault bg-vault-soft font-medium text-vault" : "border-line hover:border-ink/30"}`}>
+                className={`flex-1 border-line px-2 py-2.5 not-last:border-r ${on ? "bg-night font-medium text-white" : "bg-surface hover:bg-mist"}`}>
                 {b === 3 ? "3+ BHK" : `${b} BHK`}
               </button>
             );
@@ -92,13 +89,13 @@ function FilterPanel({ f, set }: { f: Filters; set: (f: Filters) => void }) {
         </div>
       </fieldset>
       <fieldset>
-        <legend className="mb-1 font-semibold">Furnishing</legend>
+        <legend className="mb-2 font-medium">Furnishing</legend>
         {(["furnished", "semi-furnished", "unfurnished"] as Furnishing[]).map((x) => (
           <Check key={x} label={x[0].toUpperCase() + x.slice(1)} checked={f.furnishing.includes(x)} onChange={(on) => set({ ...f, furnishing: toggle(f.furnishing, x, on) })} />
         ))}
       </fieldset>
       <fieldset>
-        <legend className="mb-1 font-semibold">Facilities</legend>
+        <legend className="mb-2 font-medium">Facilities</legend>
         <div className="grid grid-cols-2 gap-x-2 lg:grid-cols-1">
           {Object.entries(AMENITY_LABEL).map(([k, label]) => (
             <Check key={k} label={label} checked={f.amenities.includes(k)} onChange={(on) => set({ ...f, amenities: toggle(f.amenities, k, on) })} />
@@ -106,8 +103,8 @@ function FilterPanel({ f, set }: { f: Filters; set: (f: Filters) => void }) {
         </div>
       </fieldset>
       <div>
-        <label htmlFor="tenant" className="mb-1 block font-semibold">Who will live there</label>
-        <select id="tenant" value={f.tenantType} onChange={(e) => set({ ...f, tenantType: e.target.value as TenantType | "" })} className="w-full rounded-lg border border-line px-2.5 py-2">
+        <label htmlFor="tenant" className="mb-1 block font-medium">Who will live there</label>
+        <select id="tenant" value={f.tenantType} onChange={(e) => set({ ...f, tenantType: e.target.value as TenantType | "" })} className="w-full rounded-lg border border-line bg-surface px-3 py-2.5">
           <option value="">Anyone</option>
           {(["family", "bachelor_male", "bachelor_female", "student"] as TenantType[]).map((t) => (
             <option key={t} value={t}>{TENANT_LABEL[t]}</option>
@@ -115,11 +112,11 @@ function FilterPanel({ f, set }: { f: Filters; set: (f: Filters) => void }) {
         </select>
       </div>
       <div>
-        <label htmlFor="avail" className="mb-1 block font-semibold">Move in by</label>
-        <input id="avail" type="date" value={f.availableBy} onChange={(e) => set({ ...f, availableBy: e.target.value })} className="w-full rounded-lg border border-line px-2.5 py-2" />
+        <label htmlFor="avail" className="mb-1 block font-medium">Move in by</label>
+        <input id="avail" type="date" value={f.availableBy} onChange={(e) => set({ ...f, availableBy: e.target.value })} className="w-full rounded-lg border border-line bg-surface px-3 py-2.5" />
       </div>
       <fieldset>
-        <legend className="mb-1 font-semibold">Deposit and trust</legend>
+        <legend className="mb-2 font-medium">Deposit and trust</legend>
         <Check label="Deposit 2 months or less" checked={f.depositWithinCap} onChange={(v) => set({ ...f, depositWithinCap: v })} />
         <Check label="Owner has a TrustRent track record" checked={f.withHistory} onChange={(v) => set({ ...f, withHistory: v })} />
       </fieldset>
@@ -144,41 +141,39 @@ function Results() {
       {q && !ready ? (
         <p className="text-sm text-muted" role="status">Loading homes…</p>
       ) : !q ? null : (
-        <div className="grid gap-6 lg:grid-cols-[260px_minmax(0,1fr)]">
-          <aside className={`${showFilters ? "block" : "hidden"} rounded-2xl border border-line bg-surface p-5 lg:block lg:self-start`} aria-label="Filters">
+        <div className="grid gap-12 lg:grid-cols-[240px_minmax(0,1fr)]">
+          <aside className={`${showFilters ? "block" : "hidden"} lg:block lg:self-start`} aria-label="Filters">
             <div className="mb-4 flex items-center justify-between">
-              <h2 className="text-base">Filters</h2>
-              {nFilters > 0 && (
-                <button type="button" onClick={() => setFilters(EMPTY_FILTERS)} className="text-sm text-vault hover:underline">Clear all</button>
-              )}
+              <h2 className="font-sans text-base font-semibold tracking-normal">Filters</h2>
+              <button type="button" onClick={() => setFilters(EMPTY_FILTERS)} disabled={!nFilters} className="text-sm text-vault hover:underline disabled:opacity-50">Clear all</button>
             </div>
             <FilterPanel f={filters} set={setFilters} />
           </aside>
-          <section className="flex min-w-0 flex-col gap-4" aria-live="polite">
-            <div className="flex flex-wrap items-center justify-between gap-3">
+          <section className="flex min-w-0 flex-col" aria-live="polite">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line pb-5">
               <p className="text-sm">
                 {match.kind === "none" ? (
                   <>No area matches <strong>&ldquo;{match.label}&rdquo;</strong>. Try Indore, Vijay Nagar, Pipliyahana or a pin code like 452010.</>
                 ) : (
-                  <><strong className="text-base">{shown.length}</strong> home{shown.length === 1 ? "" : "s"} in {match.label}{nFilters ? ` · ${nFilters} filter${nFilters > 1 ? "s" : ""}` : ""}</>
+                  <span className="font-display text-[28px] font-semibold tracking-[-0.035em]">{shown.length} home{shown.length === 1 ? "" : "s"} in {match.label}</span>
                 )}
               </p>
               <div className="flex items-center gap-2">
                 <button type="button" onClick={() => setShowFilters((s) => !s)} className="rounded-lg border border-line bg-surface px-3 py-2 text-sm lg:hidden">
                   {showFilters ? "Hide filters" : `Filters${nFilters ? ` (${nFilters})` : ""}`}
                 </button>
-                <label htmlFor="sort" className="text-sm text-muted">Sort</label>
-                <select id="sort" value={sort} onChange={(e) => setSort(e.target.value as SortKey)} className="rounded-lg border border-line bg-surface px-2.5 py-2 text-sm">
+                <label htmlFor="sort" className="text-sm text-muted">Sort by</label>
+                <select id="sort" value={sort} onChange={(e) => setSort(e.target.value as SortKey)} className="rounded-lg border border-line bg-mist px-3 py-2.5 text-sm">
                   {Object.entries(SORT_LABEL).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
                 </select>
               </div>
             </div>
             {match.kind !== "none" && shown.length === 0 && (
-              <div className="rounded-2xl border border-dashed border-line p-8 text-center text-sm text-muted">
+              <div className="mt-6 rounded-xl border border-dashed border-line p-8 text-center text-sm text-muted">
                 No homes match these filters. <button type="button" onClick={() => setFilters(EMPTY_FILTERS)} className="text-vault hover:underline">Clear filters</button> to see more homes.
               </div>
             )}
-            <ul className="flex flex-col gap-4">
+            <ul className="flex flex-col">
               {shown.map((l) => (
                 <li key={l.id}><ListingCard l={l} premium={premium} /></li>
               ))}

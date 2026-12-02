@@ -75,7 +75,7 @@ export default function VerifyOwner() {
         </p>
       </div>
       {app && !showForm && (
-        <section className="flex flex-col gap-3 rounded-2xl border border-line bg-surface p-5">
+        <section className="flex flex-col gap-3 rounded-xl border border-line bg-surface p-5">
           <p className="text-sm">
             Status:{" "}
             <strong className={app.status === "approved" ? "text-vault" : ""}>
@@ -99,7 +99,7 @@ export default function VerifyOwner() {
         <p role="alert" className="rounded-lg bg-claim-soft px-4 py-3 text-sm text-claim">Not approved: {app.reviewNote}</p>
       )}
       {showForm && (
-        <form onSubmit={submit} noValidate className="flex flex-col gap-5 rounded-2xl border border-line bg-surface p-6">
+        <form onSubmit={submit} noValidate className="flex flex-col gap-5 rounded-xl border border-line bg-surface p-6">
           <fieldset className="flex flex-col gap-2">
             <legend className="mb-1 text-sm font-medium">Your relation to the property</legend>
             {RELATIONS.map((r) => (
@@ -147,7 +147,7 @@ export default function VerifyOwner() {
         </form>
       )}
       {app?.status === "submitted" && !editing && (
-        <aside className="flex flex-col gap-2 rounded-2xl border border-dashed border-amber/60 p-5">
+        <aside className="flex flex-col gap-2 rounded-xl border border-dashed border-amber/60 p-5">
           <p className="text-sm font-medium">Demo: TrustRent review desk</p>
           <p className="text-xs text-muted">In the real app a reviewer (arbitrator account) approves applications. Use these buttons to try both outcomes{apiMode ? " (backend DEMO_MODE only)" : ""}.</p>
           <div className="flex gap-2">

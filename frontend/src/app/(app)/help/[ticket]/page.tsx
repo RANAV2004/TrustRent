@@ -24,7 +24,7 @@ function SupportActions({ t, onChange }: { t: Ticket; onChange: (t: Ticket) => v
     }
   }
   return (
-    <section className="flex flex-col gap-3 rounded-2xl border border-line bg-surface p-4">
+    <section className="flex flex-col gap-3 rounded-xl border border-line bg-surface p-4">
       <h2 className="text-sm font-medium tracking-wide text-muted uppercase">Support actions</h2>
       {closing ? (
         <div className="flex flex-col gap-2">
@@ -75,7 +75,7 @@ function Reply({ t, onSent }: { t: Ticket; onSent: (t: Ticket) => void }) {
     }
   }
   return (
-    <form onSubmit={send} className="flex flex-col gap-3 rounded-2xl border border-line bg-surface p-4">
+    <form onSubmit={send} className="flex flex-col gap-3 rounded-xl border border-line bg-surface p-4">
       <label htmlFor="reply" className="text-sm font-medium">{t.isSupport ? "Reply to the user" : "Add a message"}</label>
       <textarea id="reply" rows={3} maxLength={4000} value={text} onChange={(e) => setText(e.target.value)}
         placeholder={t.isSupport ? "The user gets this by email too." : "Add more details or answer our question."}
@@ -118,7 +118,7 @@ export default function TicketPage({ params }: { params: Promise<{ ticket: strin
         <p className="mt-1 text-sm text-muted">{t.category} · raised {when(t.createdAt)}{t.user ? ` by ${t.user.name} (${t.user.email}, ${t.user.accountType})` : ""}</p>
       </div>
       {t.status === "closed" && (
-        <div className="rounded-2xl border border-vault/30 bg-vault-soft p-4 text-sm">
+        <div className="rounded-xl border border-vault/30 bg-vault-soft p-4 text-sm">
           <p className="font-medium text-vault">Resolved {when(t.closedAt)}</p>
           {t.resolution && <p className="mt-1">{t.resolution}</p>}
           {!t.isSupport && <p className="mt-2 text-muted">Still having trouble? <Link href="/help" className="text-vault hover:underline">Raise a new query</Link>.</p>}
@@ -126,7 +126,7 @@ export default function TicketPage({ params }: { params: Promise<{ ticket: strin
       )}
       <div className="grid gap-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
         <div className="flex flex-col gap-4">
-          <section className="flex flex-col gap-3 rounded-2xl border border-line bg-surface p-5">
+          <section className="flex flex-col gap-3 rounded-xl border border-line bg-surface p-5">
             <h2 className="text-lg">{t.subject}</h2>
             <p className="text-sm whitespace-pre-wrap">{t.description}</p>
             {t.pageUrl && <p className="text-xs text-muted">Page: {t.pageUrl}</p>}
@@ -154,7 +154,7 @@ export default function TicketPage({ params }: { params: Promise<{ ticket: strin
         <div className="flex flex-col gap-4">
           {t.isSupport && <SupportActions t={t} onChange={setT} />}
           {t.canReply ? <Reply t={t} onSent={setT} /> : (
-            <p className="rounded-2xl border border-dashed border-line p-4 text-sm text-muted">This ticket is closed, so it can&apos;t take new messages.</p>
+            <p className="rounded-xl border border-dashed border-line p-4 text-sm text-muted">This ticket is closed, so it can&apos;t take new messages.</p>
           )}
         </div>
       </div>

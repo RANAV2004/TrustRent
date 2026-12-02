@@ -97,14 +97,14 @@ function Premium() {
           { t: "Verified Premium badge", d: "Shown on your profile and messages, so owners know your identity was checked." },
           { t: "Same TrustRent protection", d: "Your deposit is still held in a vault. Premium never changes the rules of a lease." },
         ].map((b) => (
-          <div key={b.t} className="rounded-2xl border border-line bg-surface p-5">
+          <div key={b.t} className="rounded-xl border border-line bg-surface p-5">
             <h2 className="text-base">{b.t}</h2>
             <p className="mt-1 text-sm text-muted">{b.d}</p>
           </div>
         ))}
       </section>
       {step === "done" ? (
-        <section className="flex flex-col items-start gap-3 rounded-2xl border border-vault/30 bg-vault-soft p-6">
+        <section className="flex flex-col items-start gap-3 rounded-xl border border-vault/30 bg-vault-soft p-6">
           <PremiumBadge />
           <h2 className="text-2xl">You&apos;re Premium</h2>
           <p className="text-sm">Early access is on. New homes now show &ldquo;you have early access&rdquo; and you can message their owners straight away.</p>
@@ -117,7 +117,7 @@ function Premium() {
           <h2 className="text-xl">Choose a plan</h2>
           <div role="radiogroup" aria-label="Plans" className="grid gap-3 md:grid-cols-3">
             {PLANS.map((p) => (
-              <label key={p.id} className={`relative flex cursor-pointer flex-col gap-1 rounded-2xl border p-5 ${planId === p.id ? "border-vault bg-vault-soft" : "border-line bg-surface hover:border-ink/30"}`}>
+              <label key={p.id} className={`relative flex cursor-pointer flex-col gap-1 rounded-xl border p-5 ${planId === p.id ? "border-vault bg-vault-soft" : "border-line bg-surface hover:border-ink/30"}`}>
                 <input type="radio" name="plan" value={p.id} checked={planId === p.id} onChange={() => setPlanId(p.id)} className="sr-only" />
                 {p.best && <span className="absolute top-3 right-3 rounded-full bg-vault px-2 py-0.5 text-[11px] font-medium text-white">Popular</span>}
                 <span className="font-semibold">{p.name}</span>
@@ -131,7 +131,7 @@ function Premium() {
           </button>
         </section>
       ) : step === "id" ? (
-        <form onSubmit={submitId} className="flex max-w-xl flex-col gap-4 rounded-2xl border border-line bg-surface p-6" noValidate>
+        <form onSubmit={submitId} className="flex max-w-xl flex-col gap-4 rounded-xl border border-line bg-surface p-6" noValidate>
           <div>
             <p className="text-sm text-muted">Step 1 of 2</p>
             <h2 className="text-xl">Verify your identity</h2>
@@ -161,7 +161,7 @@ function Premium() {
           </div>
         </form>
       ) : step === "pending" ? (
-        <section className="flex max-w-xl flex-col gap-3 rounded-2xl border border-line bg-surface p-6">
+        <section className="flex max-w-xl flex-col gap-3 rounded-xl border border-line bg-surface p-6">
           <h2 className="text-xl">We&apos;re checking your ID</h2>
           <p className="text-sm text-muted">A TrustRent admin reviews every ID, usually within a day. Once it&apos;s approved you can buy Premium and pay deposits.</p>
           <button type="button" disabled={busy}
@@ -175,7 +175,7 @@ function Premium() {
             onPaid={() => { refreshUser().then(() => { setOrder(null); setStep("done"); }); }} />
         </div>
       ) : (
-        <section className="flex max-w-xl flex-col gap-4 rounded-2xl border border-line bg-surface p-6">
+        <section className="flex max-w-xl flex-col gap-4 rounded-xl border border-line bg-surface p-6">
           <div>
             <p className="text-sm text-muted">{user.idVerified ? "Last step" : "Step 2 of 2"}</p>
             <h2 className="text-xl">Pay for {plan.name} of Premium</h2>

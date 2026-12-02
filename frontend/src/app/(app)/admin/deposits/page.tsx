@@ -74,7 +74,7 @@ function GenerateReceipt({ onDone }: { onDone: (d: Deposit) => void }) {
     </label>
   );
   return (
-    <form onSubmit={submit} noValidate className="flex w-full flex-col gap-4 rounded-2xl border border-vault/30 bg-surface p-5">
+    <form onSubmit={submit} noValidate className="flex w-full flex-col gap-4 rounded-xl border border-vault/30 bg-surface p-5">
       <div>
         <h2 className="text-lg">Generate a deposit receipt</h2>
         <p className="text-sm text-muted">For a deposit paid outside the app (bank transfer, UPI or cheque). TrustRent fingerprints the details and writes the receipt to the chain, the same as an in-app payment. The tenant and owner see it under Deposits.</p>
@@ -95,7 +95,7 @@ function GenerateReceipt({ onDone }: { onDone: (d: Deposit) => void }) {
 }
 function Chain({ blocks, genesis, intact, network }: { blocks: LedgerBlock[]; genesis: string; intact: boolean; network: string }) {
   return (
-    <section className="flex flex-col gap-3 self-start rounded-2xl border border-line bg-surface p-5">
+    <section className="flex flex-col gap-3 self-start rounded-xl border border-line bg-surface p-5">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 className="text-lg">The receipt chain</h2>
         <span className="flex items-center gap-2 text-sm">
@@ -165,7 +165,7 @@ export default function AdminDepositsPage() {
       </section>
       {!deposits ? <Loading error={error} /> : (
         <>
-          <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+          <div className="grid gap-px overflow-hidden rounded-xl border border-line bg-line grid-cols-2 lg:grid-cols-4">
             <Stat label="Deposits" value={deposits.length} />
             <Stat label="Held now" value={formatINR(held.reduce((a, d) => a + d.amount, 0))} note={`${held.length} open`} />
             <Stat label="Disputed" value={deposits.filter((d) => d.status === "disputed").length} tone="warn" />

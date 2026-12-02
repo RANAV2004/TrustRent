@@ -79,66 +79,61 @@ export default function ListingPage({ params }: { params: Promise<{ id: string }
   }
   return (
     <div className="flex flex-col gap-6">
-      <Link href="/search" className="w-fit text-sm text-muted hover:text-ink">Back to results</Link>
+      <Link href="/search" className="w-fit text-sm text-muted hover:text-ink"><span aria-hidden="true">&larr;</span> Back to results</Link>
       <div className="flex flex-col gap-2">
         <div className="flex flex-wrap items-center gap-2">
           <EarlyAccessTag l={l} premium={premium} />
           <VerifiedLandlord />
           <span className="text-xs text-muted">Ref {l.id}</span>
         </div>
-        <h1 className="text-3xl sm:text-4xl">{l.title}</h1>
+        <h1 className="text-3xl sm:text-[36px]">{l.title}</h1>
         <p className="text-muted">{l.address ? `${l.address}, ` : ""}{l.locality}, {l.city} {l.pincode}</p>
       </div>
+      <section aria-label="Photos" className="grid h-[300px] gap-2 overflow-hidden rounded-xl sm:h-[420px] sm:grid-cols-[2fr_1fr_1fr] sm:grid-rows-2">
+        {photos.length ? (
+          <>
+            <SafeImg key={photos[photo]} src={photos[photo]} l={l} alt={`Photo ${photo + 1} of ${photos.length}`} className="h-full w-full sm:row-span-2" />
+            {photos.map((p, i) => ({ p, i })).filter(({ i }) => i !== photo).slice(0, 4).map(({ p, i }, k, arr) => (
+              <button key={i} type="button" onClick={() => setPhoto(i)} aria-label={`Show photo ${i + 1}`} className="relative hidden overflow-hidden sm:block">
+                <SafeImg src={p} l={l} alt="" className="h-full w-full" />
+                {k === arr.length - 1 && photos.length > 5 && <span className="absolute inset-0 grid place-items-center bg-black/45 text-sm font-medium text-white">+{photos.length - 5} more</span>}
+              </button>
+            ))}
+            {Array.from({ length: Math.max(0, 4 - (photos.length - 1)) }).map((_, i) => <div key={`e${i}`} className="hidden bg-[#eef0ef] sm:block" />)}
+          </>
+        ) : (
+          <>
+            <ListingPhoto l={l} className="h-full w-full sm:row-span-2" />
+            {[0, 1, 2, 3].map((i) => <div key={i} className="hidden bg-[#f1f2f1] sm:block" />)}
+          </>
+        )}
+      </section>
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_360px]">
         <div className="flex min-w-0 flex-col gap-6">
-          <section aria-label="Photos" className="flex flex-col gap-2">
-            {photos.length ? (
-              <>
-                <SafeImg key={photos[photo]} src={photos[photo]} l={l} alt={`Photo ${photo + 1} of ${photos.length}`} className="aspect-[16/10] w-full rounded-2xl" />
-                {photos.length > 1 && (
-                  <div className="flex gap-2 overflow-x-auto">
-                    {photos.map((p, i) => (
-                      <button key={i} type="button" onClick={() => setPhoto(i)} aria-label={`Show photo ${i + 1}`} className={`shrink-0 overflow-hidden rounded-lg border-2 ${i === photo ? "border-vault" : "border-transparent"}`}>
-                        <SafeImg src={p} l={l} alt="" className="h-16 w-24" />
-                      </button>
-                    ))}
-                  </div>
-                )}
-              </>
-            ) : (
-              <ListingPhoto l={l} className="aspect-[16/10] w-full rounded-2xl" />
-            )}
-          </section>
-          <section className="rounded-2xl border border-line bg-surface p-5">
-            <h2 className="mb-3 text-lg">About this home</h2>
-            <dl className="grid grid-cols-2 gap-x-6 gap-y-3 text-sm sm:grid-cols-3">
-              <div><dt className="text-muted">Size</dt><dd className="font-medium">{l.bhk} BHK{l.area_sqft ? `, ${l.area_sqft} sq ft` : ""}</dd></div>
-              <div><dt className="text-muted">Furnishing</dt><dd className="font-medium capitalize">{l.furnishing}</dd></div>
-              <div><dt className="text-muted">Available from</dt><dd className="font-medium">{new Date(l.available_from).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}</dd></div>
-              <div><dt className="text-muted">Stay</dt><dd className="font-medium">{l.min_months} to {l.max_months} months</dd></div>
-              <div><dt className="text-muted">Open to</dt><dd className="font-medium">{l.preferred_tenants.map((t) => TENANT_LABEL[t]).join(", ")}</dd></div>
-              <div><dt className="text-muted">Listed</dt><dd className="font-medium">{l.listed_at ? new Date(l.listed_at).toLocaleDateString("en-IN", { day: "numeric", month: "short" }) : "NA"}</dd></div>
+          <section className="rounded-xl border border-line bg-surface p-6">
+            <h2 className="mb-4 font-sans text-lg font-semibold tracking-[-0.01em]">About this home</h2>
+            {l.description && <p className="mb-5 border-b border-line pb-5 text-[15px] leading-relaxed whitespace-pre-line text-ink/80">{l.description}</p>}
+            <dl className="grid grid-cols-2 gap-x-6 gap-y-5 text-[15px] sm:grid-cols-3">
+              <div><dt className="text-[13px] text-muted">Size</dt><dd className="mt-1">{l.bhk} BHK{l.area_sqft ? `, ${l.area_sqft} sq ft` : ""}</dd></div>
+              <div><dt className="text-[13px] text-muted">Furnishing</dt><dd className="mt-1 capitalize">{l.furnishing}</dd></div>
+              <div><dt className="text-[13px] text-muted">Available from</dt><dd className="mt-1">{new Date(l.available_from).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}</dd></div>
+              <div><dt className="text-[13px] text-muted">Stay</dt><dd className="mt-1">{l.min_months} to {l.max_months} months</dd></div>
+              <div><dt className="text-[13px] text-muted">Open to</dt><dd className="mt-1">{l.preferred_tenants.map((t) => TENANT_LABEL[t]).join(", ")}</dd></div>
+              <div><dt className="text-[13px] text-muted">Listed</dt><dd className="mt-1">{l.listed_at ? new Date(l.listed_at).toLocaleDateString("en-IN", { day: "numeric", month: "short" }) : "NA"}</dd></div>
             </dl>
-            {l.description && <p className="mt-4 text-[15px] whitespace-pre-line">{l.description}</p>}
           </section>
-          <section className="rounded-2xl border border-line bg-surface p-5">
-            <h2 className="mb-3 text-lg">Facilities</h2>
-            <ul className="grid grid-cols-2 gap-2 text-sm sm:grid-cols-3">
-              {Object.entries(AMENITY_LABEL).map(([k, label]) => {
-                const has = l.amenities.includes(k);
-                return (
-                  <li key={k} className={`flex items-center gap-2 ${has ? "" : "text-muted line-through decoration-1"}`}>
-                    <span aria-hidden="true" className={has ? "text-vault" : "text-muted"}>{has ? "Yes" : "No"}</span>
-                    <span>{label}</span>
-                    <span className="sr-only">{has ? "available" : "not available"}</span>
-                  </li>
-                );
-              })}
+          <section className="rounded-xl border border-line bg-surface p-6">
+            <h2 className="mb-4 font-sans text-lg font-semibold tracking-[-0.01em]">Facilities</h2>
+            <ul className="grid grid-cols-2 gap-x-6 text-[15px] sm:grid-cols-3">
+              {l.amenities.map((k) => (
+                <li key={k} className="border-b border-line py-2.5">{AMENITY_LABEL[k] ?? k}</li>
+              ))}
+              {!l.amenities.length && <li className="text-muted">The owner hasn&apos;t listed any facilities.</li>}
             </ul>
           </section>
-          <section className="rounded-2xl border border-line bg-surface p-5">
+          <section className="rounded-xl border border-line bg-surface p-6">
             <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
-              <h2 className="text-lg">Location</h2>
+              <h2 className="font-sans text-lg font-semibold tracking-[-0.01em]">Location</h2>
               <a href={mapsLink(l, exact)} target="_blank" rel="noopener noreferrer" className="text-sm font-medium text-vault hover:underline">Open in Google Maps</a>
             </div>
             <iframe
@@ -154,26 +149,30 @@ export default function ListingPage({ params }: { params: Promise<{ id: string }
             )}
             {mine && !l.show_exact_location && <p className="mt-2 text-xs text-muted">You see the exact pin because this is your listing. Tenants see the area until you confirm their visit.</p>}
           </section>
-          <section className="rounded-2xl border border-line bg-surface p-5">
-            <h2 className="mb-3 text-lg">About the owner</h2>
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="font-medium">{l.owner_name ?? l.landlord.name}</span>
+          <section className="rounded-xl border border-line bg-surface p-6">
+            <div className="flex flex-wrap items-center gap-4">
+              <span className="grid h-12 w-12 place-items-center rounded-full bg-vault-soft text-sm font-semibold text-vault" aria-hidden="true">
+                {(l.owner_name ?? l.landlord.name).split(" ").map((w) => w[0]).slice(0, 2).join("").toUpperCase()}
+              </span>
+              <div className="min-w-0 flex-1">
+                <p className="font-medium">{l.owner_name ?? l.landlord.name}</p>
+                <p className={`text-sm ${trust.tone === "warn" ? "text-amber" : "text-muted"}`}>{trust.text} · ID and property verified</p>
+              </div>
               <VerifiedLandlord />
             </div>
-            <p className={`mt-1 text-sm ${trust.tone === "good" ? "text-vault" : trust.tone === "warn" ? "text-amber" : "text-muted"}`}>{trust.text}</p>
             {l.landlord.disputes_lost > 0 && <p className="text-sm text-amber">Lost {l.landlord.disputes_lost} deposit dispute{l.landlord.disputes_lost > 1 ? "s" : ""} on TrustRent</p>}
             {l.about_owner && <p className="mt-3 text-[15px] whitespace-pre-line">{l.about_owner}</p>}
           </section>
         </div>
         <aside className="flex flex-col gap-4 lg:sticky lg:top-24 lg:self-start">
-          <section className="rounded-2xl border border-line bg-surface p-5">
-            <p className="tabular"><span className="font-display text-3xl font-semibold">{formatINR(l.rent)}</span><span className="text-muted">/month</span></p>
-            <p className="mt-1 text-sm">
-              Deposit {formatINR(l.deposit)}{" "}
-              <span className={months > 2 ? "text-amber" : "text-muted"}>({months} month{months === 1 ? "" : "s"})</span>
+          <section className="rounded-xl border border-line bg-surface p-6">
+            <p className="tabular"><span className="text-[40px] leading-none font-semibold tracking-[-0.03em]">{formatINR(l.rent)}</span><span className="text-muted"> / month</span></p>
+            <p className="mt-5 flex justify-between border-y border-line py-3 text-[15px]">
+              <span className="text-muted">Security deposit</span>
+              <span><span className="tabular font-medium">{formatINR(l.deposit)}</span> <span className={months > 2 ? "text-amber" : "text-muted"}>({months} month{months === 1 ? "" : "s"})</span></span>
             </p>
-            {months > 2 && <p className="mt-1 text-xs text-amber">Above the 2-month cap in the Model Tenancy Act, 2021. You can negotiate this.</p>}
-            <p className="mt-3 rounded-lg bg-vault-soft px-3 py-2 text-xs text-vault">Your deposit is paid to TrustRent, not the owner, and receipted on the blockchain.</p>
+            {months > 2 && <p className="mt-2 text-xs text-amber">Above the 2-month cap in the Model Tenancy Act, 2021. You can negotiate this.</p>}
+            <p className="mt-3 text-sm text-muted">Your deposit is paid to TrustRent, not the owner, and receipted on the blockchain.</p>
             <div className="mt-4 flex flex-col gap-2">
               {mine ? (
                 <Link href="/owner" className="rounded-lg border border-line px-4 py-2.5 text-center text-sm font-medium">Manage your listing</Link>
@@ -185,8 +184,8 @@ export default function ListingPage({ params }: { params: Promise<{ id: string }
                 </div>
               ) : (
                 <>
-                  <button type="button" onClick={() => setMode("message")} className="rounded-lg bg-vault px-4 py-2.5 text-sm font-medium text-white hover:bg-vault-deep">Message owner</button>
-                  <button type="button" onClick={() => setMode("visit")} className="rounded-lg border border-line px-4 py-2.5 text-sm font-medium hover:border-ink/40">Request a visit</button>
+                  <button type="button" onClick={() => setMode("visit")} className="rounded-lg bg-vault px-4 py-3 text-[15px] font-medium text-white hover:bg-vault-deep">Request a visit</button>
+                  <button type="button" onClick={() => setMode("message")} className="rounded-lg border border-line px-4 py-3 text-[15px] font-medium hover:border-ink/40">Message owner</button>
                 </>
               )}
             </div>

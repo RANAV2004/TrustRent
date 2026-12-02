@@ -13,7 +13,7 @@ function CredentialsBox({ name, c, onClose }: { name: string; c: Credentials; on
   const [copied, setCopied] = useState(false);
   const text = `TrustRent lawyer sign-in\nUsername: ${c.username}\nTemporary password: ${c.password}`;
   return (
-    <div role="status" className="flex flex-col gap-2 rounded-2xl border border-vault/40 bg-vault-soft p-4 text-sm">
+    <div role="status" className="flex flex-col gap-2 rounded-xl border border-vault/40 bg-vault-soft p-4 text-sm">
       <p className="font-medium text-vault">Account ready for {name}</p>
       <p className="font-mono">Username: {c.username}<br />Temporary password: {c.password}</p>
       <p className="text-muted">
@@ -59,7 +59,7 @@ function ApplicationRow({ a, onCredentials, reload }: { a: LawyerApplicationRow;
   const base = `/admin/legal/applications/${a.reference}`;
   const tone = a.status === "pending" ? "amber" : a.status === "approved" ? "green" : "red";
   return (
-    <li className="flex flex-col gap-3 rounded-2xl border border-line bg-surface p-4">
+    <li className="flex flex-col gap-3 rounded-xl border border-line bg-surface p-4">
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div>
           <p className="font-medium">{a.fullName} <span className="text-sm font-normal text-muted">{a.reference}</span></p>
@@ -166,7 +166,7 @@ export default function AdminLegal() {
           : <p className="text-sm text-muted">No lawyer applications yet. Lawyers apply from the sign-in page.</p>
       ) : tab === "lawyers" ? (
         data.lawyers.length ? (
-          <div className="overflow-x-auto rounded-2xl border border-line bg-surface px-4">
+          <div className="overflow-x-auto rounded-xl border border-line bg-surface px-4">
             <table className="w-full min-w-[720px] text-left">
               <thead className="text-xs text-muted uppercase">
                 <tr><th className="py-3 font-medium">Lawyer</th><th className="py-3 font-medium">City</th><th className="py-3 font-medium">Cases / docs</th><th className="py-3 font-medium">Status</th><th className="py-3 font-medium">Actions</th></tr>

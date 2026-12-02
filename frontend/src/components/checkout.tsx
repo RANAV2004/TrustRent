@@ -44,7 +44,7 @@ export function DemoCheckout({ order, onPaid, onCancel }: { order: Order; onPaid
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   return (
-    <div className="flex flex-col gap-3 rounded-2xl border border-line bg-surface p-5" role="dialog" aria-label="Demo checkout">
+    <div className="flex flex-col gap-3 rounded-xl border border-line bg-surface p-5" role="dialog" aria-label="Demo checkout">
       <p className="text-xs font-semibold uppercase tracking-wide text-muted">Demo checkout, no money is taken</p>
       <div className="flex items-baseline justify-between gap-3">
         <span className="text-sm">{order.description}</span>
