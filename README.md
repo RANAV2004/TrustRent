@@ -426,8 +426,9 @@ Step-by-step instructions for hosted PostgreSQL, encrypted file storage, Razorpa
 | [OpenAPI Specification](Docs/hand_off/openapi.json) | Full API schema |
 
 
+Made by 
 
-| Vansh Rana | Team member |
+| Vansh Rana |
 
 ## License
 
