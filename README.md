@@ -32,7 +32,11 @@ TrustRent addresses this in four ways:
 
 ## Screenshots
 
-Screenshots are stored in `Docs/screenshots`.
+Screenshots are stored in `Docs/screenshots`. They show the current design: a clean white and grey layout with dark green accents and the Inter typeface.
+
+### Home page
+
+![Home page](Docs/screenshots/home.png)
 
 ### Sign in
 
@@ -46,7 +50,7 @@ Screenshots are stored in `Docs/screenshots`.
 
 ![Forgot password](Docs/screenshots/forgot-password.png)
 
-### Search homes
+### Find a home
 
 ![Search](Docs/screenshots/search.png)
 
@@ -136,11 +140,19 @@ Screenshots are stored in `Docs/screenshots`.
 
 ## Features
 
+### Design
+
+- A public home page explains TrustRent to visitors and lets them search straight away. Signed-in users go directly into the app.
+- Sign-in pages use a split layout: the form on the left and a photo panel on the right with the three main promises.
+- One top bar for renters, owners and lawyers, with the current page underlined and unread messages counted.
+- A light admin console with a sidebar and grouped figures.
+- The same colours, spacing and typeface (Inter) across every page, and layouts that work on phones.
+
 ### For people looking for a home
 
 - Sign up with email verification (a six-digit code sent by email) or sign in with Google, then complete a short profile.
 - Reset a forgotten password with a code sent by email.
-- Search homes by city, area or pin code, with filters for rent, bedrooms, furnishing, facilities and preferred tenants.
+- Find homes by city, area or pin code, with filters for rent, bedrooms, furnishing, facilities and preferred tenants.
 - View listing details, photos, the deposit amount and the owner's deposit track record.
 - Message owners and book visits. The exact address is shown only after a visit is confirmed.
 - Upload an identity document to become a verified user.
@@ -197,7 +209,7 @@ Screenshots are stored in `Docs/screenshots`.
 
 ### Coming soon
 
-- **HomePref AI:** an assistant that understands a renter's budget, area, size and facilities and suggests the TrustRent homes that fit best. The page is in the app as a preview.
+- **HomePref AI:** an assistant that understands a renter's budget, area, size and facilities and suggests the TrustRent homes that fit best. A preview page exists at `/agent`, but it is not in the main menu yet.
 
 ## How Deposit Receipts Work
 
@@ -213,7 +225,7 @@ Screenshots are stored in `Docs/screenshots`.
 
 | Layer | Technology |
 |---|---|
-| Frontend | Next.js 16, React 19, TypeScript, Tailwind CSS 4 |
+| Frontend | Next.js 16, React 19, TypeScript, Tailwind CSS 4, Inter typeface |
 | Backend | Python 3.12, FastAPI, SQLAlchemy 2 (async), Pydantic |
 | Database | SQLite for local development, PostgreSQL in production |
 | Blockchain | Solidity 0.8.24, Hardhat, OpenZeppelin, Polygon Amoy, web3.py |
@@ -413,13 +425,8 @@ Step-by-step instructions for hosted PostgreSQL, encrypted file storage, Razorpa
 | [Marketplace API](Docs/hand_off/MARKETPLACE_API.md) | Web application endpoints |
 | [OpenAPI Specification](Docs/hand_off/openapi.json) | Full API schema |
 
-## Team
 
-| Name | Role |
-|---|---|
-| Aniket Parmar | Team member |
-| Akhil Antony | Team member |
-| Sameer Ajay Chauhan | Team member |
+
 | Vansh Rana | Team member |
 
 ## License

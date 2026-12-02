@@ -53,7 +53,7 @@ export function AuthFrame({ title, subtitle, children, panel = TENANT_PANEL, bac
           <Link href="/privacy" className="hover:text-ink">Privacy Policy</Link>
         </nav>
       </div>
-      <aside className="relative hidden overflow-hidden bg-night text-white lg:flex lg:flex-col lg:justify-end">
+      <aside className="relative hidden overflow-hidden bg-night text-white lg:sticky lg:top-0 lg:flex lg:h-dvh lg:flex-col lg:justify-end">
         <div aria-hidden="true" className="absolute inset-0 bg-cover bg-center opacity-70" style={{ backgroundImage: "url(/auth-bg.jpg)" }} />
         <div aria-hidden="true" className="absolute inset-0 bg-linear-to-t from-night via-night/70 via-45% to-night/15" />
         <div className="relative px-14 pb-16 xl:px-20">

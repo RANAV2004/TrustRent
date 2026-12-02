@@ -1,6 +1,6 @@
 "use client";
 import { FormEvent, useState } from "react";
-import { AuthFrame, FormError, SecondaryLink, SubmitButton, TextField } from "@/components/auth-ui";
+import { AuthFrame, LAWYER_PANEL, FormError, SecondaryLink, SubmitButton, TextField } from "@/components/auth-ui";
 import { ApiError, apiMode } from "@/lib/api";
 import { applicationStatus, ApplicationStatus, applyAsLawyer, PRACTICE_AREAS } from "@/lib/legal";
 
@@ -125,7 +125,7 @@ export default function LawyerApplyPage() {
 
   if (!apiMode) {
     return (
-      <AuthFrame title="Apply as a lawyer" subtitle="Lawyer accounts need the TrustRent server.">
+      <AuthFrame panel={LAWYER_PANEL} title="Apply as a lawyer" subtitle="Lawyer accounts need the TrustRent server.">
         <p className="text-sm text-muted">This demo isn&apos;t connected to the server, so lawyer applications are switched off.</p>
         <p className="mt-6 text-sm"><SecondaryLink href="/lawyer-login">Back to lawyer sign in</SecondaryLink></p>
       </AuthFrame>
@@ -134,7 +134,7 @@ export default function LawyerApplyPage() {
 
   if (done) {
     return (
-      <AuthFrame title="Application received" subtitle="Thank you. We'll check your details and documents.">
+      <AuthFrame panel={LAWYER_PANEL} title="Application received" subtitle="Thank you. We'll check your details and documents.">
         <div className="flex flex-col gap-4 text-sm">
           <p role="status" className="rounded-lg border border-vault/30 bg-vault-soft px-3 py-3 text-vault">
             Your reference is <strong>{done.reference}</strong>. Verification usually takes <strong>24 to 48 hours</strong>.
@@ -149,7 +149,7 @@ export default function LawyerApplyPage() {
   }
 
   return (
-    <AuthFrame title="Apply as a lawyer" subtitle="Get verified to receive rental agreement requests from home owners on TrustRent.">
+    <AuthFrame panel={LAWYER_PANEL} title="Apply as a lawyer" subtitle="Get verified to receive rental agreement requests from home owners on TrustRent.">
       <form onSubmit={submit} className="flex flex-col gap-4" noValidate>
         <TextField id="fullName" label="Full name (as on your enrolment)" autoComplete="name" value={v.fullName} onChange={(e) => set("fullName")(e.target.value)} error={errors.fullName} />
         <TextField id="email" label="Email" type="email" autoComplete="email" value={v.email} onChange={(e) => set("email")(e.target.value)} error={errors.email}
